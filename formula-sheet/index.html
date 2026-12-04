@@ -440,9 +440,9 @@ const BLOCKS = [
     { name:"Flow time, makespan and lateness", f:["Flow time = completion time \u2212 release (arrival) time","Makespan = completion time of the last job","Lateness = completion time \u2212 due date","Tardiness = max(0, lateness)"], sim:"../scheduling/flow-time-lab.html",
       use:"Lateness can be negative (early); tardiness cannot.",
       ex:"A job released at 0 and finished at 9 with a due date of 8: flow time 9, lateness +1, tardiness 1." },
-    { name:"Average jobs in the system", f:["Average jobs in system = total flow time / makespan","Utilisation = total processing time / total flow time"], sim:"../scheduling/flow-time-lab.html",
+    { name:"Average jobs in the system", f:["Average jobs in system = total flow time / total processing time","Utilisation = total processing time / total flow time"], sim:"../scheduling/flow-time-lab.html",
       use:"Measures how crowded the shop is over time.",
-      ex:"Jobs B (2), A (3), C (4) run in that order from time 0: completions 2, 5, 9, total flow time 16, makespan 9, so 16 / 9 = 1.78 jobs on average." }
+      ex:"Jobs B (2), A (3), C (4) run in that order from time 0: completions 2, 5, 9, total flow time 2 + 5 + 9 = 16, total processing time 2 + 3 + 4 = 9, so 16 / 9 = 1.78 jobs on average." }
   ]},
   { name:"Sequencing rules", items:[
     { name:"Priority rules", f:["FCFS: first come, first served","SPT: shortest processing time first","EDD: earliest due date first","CR = (due date \u2212 today) / days of work remaining"], sim:"../scheduling/flow-time-lab.html",
