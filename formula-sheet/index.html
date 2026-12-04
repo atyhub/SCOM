@@ -452,17 +452,14 @@ const BLOCKS = [
   ]},
 { id:"quality", ch:"Ch. 6, 16", title:"Quality and lean", ready:true,
   groups:[
-  { name:"Capability and loss", items:[
-    { name:"Process capability", f:["C<sub>p</sub> = (USL \u2212 LSL) / (6\u03c3)","C<sub>pk</sub> = min[(USL \u2212 \u03bc) / 3\u03c3 , (\u03bc \u2212 LSL) / 3\u03c3]"], sim:"../quality/process-to-distribution.html",
-      vars:"USL, LSL = upper and lower specification limits; \u03bc = process mean; \u03c3 = standard deviation",
-      watch:"C<sub>pk</sub> is below C<sub>p</sub> when the process is off centre.",
-      ex:"USL 410, LSL 390, \u03c3 = 2, \u03bc = 403: C<sub>p</sub> = 20 / 12 = 1.67; C<sub>pk</sub> = min(7/6, 13/6) = 1.17." },
+  { name:"Capability and defects", items:[
+    { name:"Process capability", f:["C<sub>p</sub> = (USL \u2212 LSL) / (6\u03c3)"], sim:"../quality/process-to-distribution.html",
+      vars:"USL, LSL = upper and lower specification limits; \u03c3 = standard deviation of the process",
+      use:"Compares the width of the specification with the spread of the process.",
+      ex:"USL 410, LSL 390, \u03c3 = 2: C<sub>p</sub> = 20 / 12 = 1.67." },
     { name:"Defects per million", f:["DPMO = defects / (units \u00d7 opportunities per unit) \u00d7 1,000,000"], sim:"../quality/six-sigma.html",
       use:"Puts different processes on one scale; more sigmas means fewer defects.",
-      ex:"12 defects in 500 units with 4 opportunities each: 12 / 2,000 \u00d7 10<sup>6</sup> = 6,000 DPMO." },
-    { name:"Taguchi loss function", f:["L = k (x \u2212 T)<sup>2</sup>","k = loss at the tolerance limit / (tolerance)<sup>2</sup>"], sim:"../quality/taguchi-loss.html",
-      use:"Loss grows with the square of the distance from the target T, even inside the specification.",
-      ex:"A $4 loss at \u00b12 gives k = 1; a part 1.5 off target costs 1 \u00d7 1.5<sup>2</sup> = $2.25." }
+      ex:"12 defects in 500 units with 4 opportunities each: 12 / 2,000 \u00d7 10<sup>6</sup> = 6,000 DPMO." }
   ]},
   { name:"Control charts", items:[
     { name:"Control limits, x-bar chart", f:["UCL, LCL = x\u033f \u00b1 A<sub>2</sub> R\u0305"],
@@ -508,7 +505,6 @@ const NOTATION = [
   ["C<sub>s</sub>, C<sub>o</sub>, SL","Cost of shortage, cost of overage, service level","Inventory"],
   ["μ, σ","Mean and standard deviation of demand in the period (newsvendor)","Inventory"],
   ["USL, LSL","Upper and lower specification limits","Quality"],
-  ["k, T","Loss constant; target value (Taguchi)","Quality"],
   ["UCL, LCL","Upper and lower control limits","Quality"]
 ];
 
