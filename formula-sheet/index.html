@@ -462,11 +462,10 @@ const BLOCKS = [
       ex:"12 defects in 500 units with 4 opportunities each: 12 / 2,000 \u00d7 10<sup>6</sup> = 6,000 DPMO." }
   ]},
   { name:"Control charts", items:[
-    { name:"Control limits, x-bar chart", f:["UCL, LCL = x\u033f \u00b1 A<sub>2</sub> R\u0305"],
-      vars:"x\u033f = average of the sample means; R\u0305 = average sample range; A<sub>2</sub> = factor from the control chart table (depends on the sample size n)",
+    { name:"Control limits for the mean", f:["UCL, LCL = \u03bc \u00b1 z \u03c3 / \u221an"],
+      vars:"z = 3 for the usual limits; n = sample size",
       use:"A point outside the limits, or a non-random pattern, signals a special cause; otherwise the variation is common cause and should not be blamed on individuals.",
-      watch:"In general the limits are the mean \u00b1 3 standard errors; A<sub>2</sub> R\u0305 is the table shortcut for that.",
-      ex:"Samples of n = 5 (A<sub>2</sub> = 0.577), x\u033f = 402 g, R\u0305 = 5.8 g: 402 \u00b1 0.577 \u00b7 5.8 = 398.65 to 405.35 g." },
+      ex:"\u03bc = 400, \u03c3 = 4, n = 4: 400 \u00b1 3 \u00b7 4 / 2 = 394 to 406." },
     { name:"Control limits, p chart", f:["UCL, LCL = p\u0305 \u00b1 3 \u221a( p\u0305 (1 \u2212 p\u0305) / n )"],
       vars:"p\u0305 = average proportion defective; n = sample size",
       watch:"If the lower limit is negative, use 0.",
