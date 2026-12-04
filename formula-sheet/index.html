@@ -429,7 +429,7 @@ const BLOCKS = [
     { name:"Cost of a plan", f:["Total cost = regular-time + overtime + subcontracting + hiring and layoff + holding + backorder costs"],
       use:"Compare chase, level and mixed plans by their total cost.",
       ex:"1,000 units at $5 + 100 overtime units at $8 + 50 units held at $1: 5,000 + 800 + 50 = $5,850." },
-    { name:"Transportation formulation", f:["Minimise \u03a3 C<sub>ij</sub> X<sub>ij</sub>","Supply: units from each source (regular, overtime, subcontract) \u2264 its capacity","Demand: units delivered to each period = that period's demand"],
+    { name:"Aggregate planning formulated as a transportation model", f:["Minimise \u03a3 C<sub>ij</sub> X<sub>ij</sub>","Supply: units from each source (regular, overtime, subcontract) \u2264 its capacity","Demand: units delivered to each period = that period's demand"],
       use:"Plans production by sending units from sources (by period and type) to demand periods; C<sub>ij</sub> includes production and holding cost.",
       ex:"Regular time in period 1 supplying period 2 costs the regular cost plus one period of holding." }
   ]}
