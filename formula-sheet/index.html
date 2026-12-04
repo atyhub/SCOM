@@ -452,10 +452,7 @@ const BLOCKS = [
   ]},
 { id:"quality", ch:"Ch. 6, 16", title:"Quality and lean", ready:true,
   groups:[
-  { name:"Accuracy, precision and capability", items:[
-    { name:"Accuracy and precision", f:["Accurate: the mean is close to the target","Precise: the standard deviation is small"], sim:"../quality/process-to-distribution.html",
-      use:"A process can be one without the other; shifting the mean fixes accuracy, reducing variation fixes precision.",
-      ex:"Mean 404 g, standard deviation 0.5 g, target 400 g: precise, not accurate." },
+  { name:"Capability and loss", items:[
     { name:"Process capability", f:["C<sub>p</sub> = (USL \u2212 LSL) / (6\u03c3)","C<sub>pk</sub> = min[(USL \u2212 \u03bc) / 3\u03c3 , (\u03bc \u2212 LSL) / 3\u03c3]"], sim:"../quality/process-to-distribution.html",
       vars:"USL, LSL = upper and lower specification limits; \u03bc = process mean; \u03c3 = standard deviation",
       watch:"C<sub>pk</sub> is below C<sub>p</sub> when the process is off centre.",
@@ -468,10 +465,15 @@ const BLOCKS = [
       ex:"A $4 loss at \u00b12 gives k = 1; a part 1.5 off target costs 1 \u00d7 1.5<sup>2</sup> = $2.25." }
   ]},
   { name:"Control charts", items:[
-    { name:"Control limits for the mean", f:["UCL, LCL = \u03bc \u00b1 z \u03c3 / \u221an"],
-      vars:"z = 3 for the usual limits; n = sample size",
+    { name:"Control limits, x-bar chart", f:["UCL, LCL = x\u033f \u00b1 A<sub>2</sub> R\u0305"],
+      vars:"x\u033f = average of the sample means; R\u0305 = average sample range; A<sub>2</sub> = factor from the control chart table (depends on the sample size n)",
       use:"A point outside the limits, or a non-random pattern, signals a special cause; otherwise the variation is common cause and should not be blamed on individuals.",
-      ex:"\u03bc = 400, \u03c3 = 4, n = 4: 400 \u00b1 3 \u00b7 4 / 2 = 394 to 406." }
+      watch:"In general the limits are the mean \u00b1 3 standard errors; A<sub>2</sub> R\u0305 is the table shortcut for that.",
+      ex:"Samples of n = 5 (A<sub>2</sub> = 0.577), x\u033f = 402 g, R\u0305 = 5.8 g: 402 \u00b1 0.577 \u00b7 5.8 = 398.65 to 405.35 g." },
+    { name:"Control limits, p chart", f:["UCL, LCL = p\u0305 \u00b1 3 \u221a( p\u0305 (1 \u2212 p\u0305) / n )"],
+      vars:"p\u0305 = average proportion defective; n = sample size",
+      watch:"If the lower limit is negative, use 0.",
+      ex:"p\u0305 = 0.03, n = 100: 0.03 \u00b1 3 \u00b7 0.0171 gives UCL = 0.081; the LCL would be \u22120.021, so 0." }
   ]},
   { name:"Lean", items:[
     { name:"Takt time", f:["Takt time = available work time / customer demand"],
