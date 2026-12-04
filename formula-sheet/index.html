@@ -415,9 +415,73 @@ const BLOCKS = [
       use:"A items (about 70 to 80% of value, 15% of items) get the tightest control and most frequent counts." }
   ]}
   ]},
-{ id:"aggregate", ch:"Ch. 13", title:"S&OP and aggregate planning", ready:false },
-{ id:"scheduling", ch:"Ch. 15", title:"Scheduling", ready:false },
-{ id:"quality", ch:"Ch. 6, 16", title:"Quality and lean", ready:false }
+{ id:"aggregate", ch:"Ch. 13", title:"S&OP and aggregate planning", ready:true,
+  guide:{ title:"Which plan?", items:[
+    "<b>Chase</b>: production follows demand each period; inventory stays low, but the workforce or output changes often.",
+    "<b>Level</b>: the same output every period; inventory (or backorders) absorbs the ups and downs.",
+    "<b>Mixed</b>: a combination, such as a steady base with overtime or subcontracting for peaks."
+  ]},
+  groups:[
+  { name:"Aggregate planning", items:[
+    { name:"Level production rate", f:["Level rate = total demand over the horizon / number of production days"],
+      use:"The constant daily output of a level plan.",
+      ex:"Total demand 2,400 units over 120 production days: 2,400 / 120 = 20 units per day." },
+    { name:"Inventory balance", f:["Ending inventory = beginning inventory + production \u2212 demand"],
+      use:"Tracks stock period by period; a negative result means backorders or lost sales.",
+      ex:"Begin 100, produce 400, demand 350: 100 + 400 \u2212 350 = 150 units." },
+    { name:"Cost of a plan", f:["Total cost = regular-time + overtime + subcontracting + hiring and layoff + holding + backorder costs"],
+      use:"Compare chase, level and mixed plans by their total cost.",
+      ex:"1,000 units at $5 + 100 overtime units at $8 + 50 units held at $1: 5,000 + 800 + 50 = $5,850." },
+    { name:"Transportation formulation", f:["Minimise \u03a3 C<sub>ij</sub> X<sub>ij</sub>","Supply: units from each source (regular, overtime, subcontract) \u2264 its capacity","Demand: units delivered to each period = that period's demand"],
+      use:"Plans production by sending units from sources (by period and type) to demand periods; C<sub>ij</sub> includes production and holding cost.",
+      ex:"Regular time in period 1 supplying period 2 costs the regular cost plus one period of holding." }
+  ]}
+  ]},
+{ id:"scheduling", ch:"Ch. 15", title:"Scheduling", ready:true,
+  groups:[
+  { name:"Job measures", items:[
+    { name:"Flow time, makespan and lateness", f:["Flow time = completion time \u2212 release (arrival) time","Makespan = completion time of the last job","Lateness = completion time \u2212 due date","Tardiness = max(0, lateness)"], sim:"../scheduling/flow-time-lab.html",
+      use:"Lateness can be negative (early); tardiness cannot.",
+      ex:"A job released at 0 and finished at 9 with a due date of 8: flow time 9, lateness +1, tardiness 1." },
+    { name:"Average jobs in the system", f:["Average jobs in system = total flow time / makespan","Utilisation = total processing time / total flow time"], sim:"../scheduling/flow-time-lab.html",
+      use:"Measures how crowded the shop is over time.",
+      ex:"Jobs B (2), A (3), C (4) run in that order from time 0: completions 2, 5, 9, total flow time 16, makespan 9, so 16 / 9 = 1.78 jobs on average." }
+  ]},
+  { name:"Sequencing rules", items:[
+    { name:"Priority rules", f:["FCFS: first come, first served","SPT: shortest processing time first","EDD: earliest due date first","CR = (due date \u2212 today) / days of work remaining"], sim:"../scheduling/flow-time-lab.html",
+      use:"SPT minimises average flow time; EDD minimises the maximum lateness. A critical ratio below 1 means the job is behind schedule.",
+      ex:"Jobs A 3, B 2, C 4 with due dates 6, 4, 8: SPT gives B, A, C with lateness \u22122, \u22121, +1." }
+  ]}
+  ]},
+{ id:"quality", ch:"Ch. 6, 16", title:"Quality and lean", ready:true,
+  groups:[
+  { name:"Accuracy, precision and capability", items:[
+    { name:"Accuracy and precision", f:["Accurate: the mean is close to the target","Precise: the standard deviation is small"], sim:"../quality/process-to-distribution.html",
+      use:"A process can be one without the other; shifting the mean fixes accuracy, reducing variation fixes precision.",
+      ex:"Mean 404 g, standard deviation 0.5 g, target 400 g: precise, not accurate." },
+    { name:"Process capability", f:["C<sub>p</sub> = (USL \u2212 LSL) / (6\u03c3)","C<sub>pk</sub> = min[(USL \u2212 \u03bc) / 3\u03c3 , (\u03bc \u2212 LSL) / 3\u03c3]"], sim:"../quality/process-to-distribution.html",
+      vars:"USL, LSL = upper and lower specification limits; \u03bc = process mean; \u03c3 = standard deviation",
+      watch:"C<sub>pk</sub> is below C<sub>p</sub> when the process is off centre.",
+      ex:"USL 410, LSL 390, \u03c3 = 2, \u03bc = 403: C<sub>p</sub> = 20 / 12 = 1.67; C<sub>pk</sub> = min(7/6, 13/6) = 1.17." },
+    { name:"Defects per million", f:["DPMO = defects / (units \u00d7 opportunities per unit) \u00d7 1,000,000"], sim:"../quality/six-sigma.html",
+      use:"Puts different processes on one scale; more sigmas means fewer defects.",
+      ex:"12 defects in 500 units with 4 opportunities each: 12 / 2,000 \u00d7 10<sup>6</sup> = 6,000 DPMO." },
+    { name:"Taguchi loss function", f:["L = k (x \u2212 T)<sup>2</sup>","k = loss at the tolerance limit / (tolerance)<sup>2</sup>"], sim:"../quality/taguchi-loss.html",
+      use:"Loss grows with the square of the distance from the target T, even inside the specification.",
+      ex:"A $4 loss at \u00b12 gives k = 1; a part 1.5 off target costs 1 \u00d7 1.5<sup>2</sup> = $2.25." }
+  ]},
+  { name:"Control charts", items:[
+    { name:"Control limits for the mean", f:["UCL, LCL = \u03bc \u00b1 z \u03c3 / \u221an"],
+      vars:"z = 3 for the usual limits; n = sample size",
+      use:"A point outside the limits, or a non-random pattern, signals a special cause; otherwise the variation is common cause and should not be blamed on individuals.",
+      ex:"\u03bc = 400, \u03c3 = 4, n = 4: 400 \u00b1 3 \u00b7 4 / 2 = 394 to 406." }
+  ]},
+  { name:"Lean", items:[
+    { name:"Takt time", f:["Takt time = available work time / customer demand"],
+      use:"The pace at which one unit must be completed to meet demand; see also the layout section.",
+      ex:"450 minutes available and 90 units demanded: takt time 5 minutes." }
+  ]}
+  ]}
 ];
 
 const NOTATION = [
@@ -443,7 +507,10 @@ const NOTATION = [
   ["Z","Standard normal value for the service level","Inventory"],
   ["σ<sub>d</sub>, σ<sub>LT</sub>, σ<sub>dLT</sub>","Std. deviation of daily demand, of lead time and of demand during lead time","Inventory"],
   ["C<sub>s</sub>, C<sub>o</sub>, SL","Cost of shortage, cost of overage, service level","Inventory"],
-  ["μ, σ","Mean and standard deviation of demand in the period (newsvendor)","Inventory"]
+  ["μ, σ","Mean and standard deviation of demand in the period (newsvendor)","Inventory"],
+  ["USL, LSL","Upper and lower specification limits","Quality"],
+  ["k, T","Loss constant; target value (Taguchi)","Quality"],
+  ["UCL, LCL","Upper and lower control limits","Quality"]
 ];
 
 const $ = id => document.getElementById(id);
